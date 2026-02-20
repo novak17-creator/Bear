@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mundo San Valentín</title>
+
+<style>
+
+/* Quitar márgenes */
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+}
+
+/* 🎥 Video fondo pantalla completa */
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* Capa oscura encima */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    z-index:-1;
+}
+
+/* 🔥 Centrado general */
+body{
+    font-family:monospace;
+    color:white;
+    text-align:center;
+}
+
+/* Secciones */
+.section{
+    display:none;
+    width:100%;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Ventana */
+.window{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border:4px solid white;
+    width:90%;
+    max-width:450px;
+    padding:30px;
+    box-shadow:6px 6px 0px black;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+/* 🔥 Contenedor de botones */
+.buttons{
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    gap:12px;
+}
+
+/* Botones pixel ordenados */
+button{
+    background:#f4c542;
+    border:4px solid #a67c00;
+    color:black;
+    padding:12px;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:4px 4px 0px black;
+    transition:all 0.1s;
+    width:100%;
+}
+
+button:hover{
+    background:#ffe680;
+    transform:translate(2px,2px);
+    box-shadow:2px 2px 0px black;
+}
+
+ /* 🔥 GALERÍA 5 ARRIBA 5 ABAJO */
+.galeria{
+    display:grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap:10px;
+    margin-top:15px;
+    width:100%;
+}
+
+.galeria img{
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+    border:3px solid white;
+    box-shadow:3px 3px 0px black;
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline>
+    <source src="Bioma.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- INICIO -->
+<div id="home" class="section active">
+    <div class="window">
+        <h1>✨ MUNDO SAN VALENTÍN ✨</h1>
+        <p>Cargando mundo...</p>
+        <div class="buttons">
+            <button onclick="show('menu')">Entrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MENÚ -->
+<div id="menu" class="section">
+    <div class="window">
+        <h1>Menú Principal</h1>
+        <div class="buttons">
+            <button onclick="show('mensaje')">Mensaje especial</button>
+            <button onclick="show('recuerdos')">Recuerdos</button>
+            <button onclick="show('carta')">Carta de amor</button>
+            <button onclick="show('home')">Volver</button>
+        </div>
+    </div>
+</div>
+
+<!-- MENSAJE -->
+<div id="mensaje" class="section">
+    <div class="window">
+        <h1>ෆMensaje especialෆ</h1>
+        <p>
+        Hay personas que simplemente llegan y cambian la forma en la que vemos el mundo… y luego estás tú. Con esos ojos verdes que parecen tener luz propia, tan profundos que cuando alguien los mira puede perderse en ellos sin querer salir. Tienes una mirada que transmite calma, ternura y al mismo tiempo una fuerza impresionante.
+
+Tu cabello naranja es algo que te hace único. Naturalmente chino, con esa textura rebelde y hermosa que refleja tu esencia auténtica, pero cuando decides alaciarlo también muestras otra versión de ti: detallista, cuidadoso, atento a cada pequeño aspecto. Me encanta que puedas ser ambas cosas, natural y pulido, espontáneo y perfeccionista. Eso habla de alguien seguro de sí mismo.
+
+Eres un chico detallista, de esos que no olvidan lo importante, que prestan atención a los pequeños gestos, que saben que un mensaje, una palabra o una sonrisa pueden cambiarle el día a alguien. Y eso es algo muy valioso, porque no todos tienen esa sensibilidad.
+
+Pero más allá de tus ojos o tu cabello, lo que realmente te hace impresionante es tu manera de ser. Tu esfuerzo, tu forma de enfrentar las cosas, tu autenticidad. Me siento profundamente orgulloso de ti. Orgulloso de lo que eres, de lo que haces y de lo que estás construyendo. Orgulloso de tu corazón, de tu esencia y de tu luz.<br>
+        Eres mi lugar seguro.💕<br><br>
+        </p>
+        <div class="buttons">
+            <button onclick="show('menu')">Regresar</button>
+        </div>
+    </div>
+</div>
+
+ <!-- RECUERDOS -->
+<div id="recuerdos" class="section">
+    <div class="window">
+        <h1>Recuerdos 💖</h1>
+
+        <div class="galeria">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <img src="foto4.jpg">
+            <img src="foto5.jpg">
+            <img src="foto6.jpg">
+            <img src="foto7.jpg">
+            <img src="foto8.jpg">
+            <img src="foto9.jpg">
+            <img src="foto10.jpg">
+            <br><br>
+            </p>
+            <div class="buttons">
+              <button onclick="show('menu')">Regresar</button>
+          </div>
+      </div>
+  </div>
+
+
+<!-- CARTA -->
+<div id="carta" class="section">
+    <div class="window">
+        <h1>ෆCarta para mi ositoෆ </h1>
+        <p>
+        Mi osito,<br><br>
+        Extrañarte fue más difícil de lo que imaginé. Aunque nos alejamos, nunca dejé de sentir esa conexión tan nuestra, esa que no se apaga con el tiempo ni con la distancia. Y ahora que volvimos a hablar y nos dimos cuenta de que sigue ahí… simplemente me hace feliz.
+
+Extrañé tus ojos verdes, porque tienen algo especial que me encanta. Extrañé tu pelo naranja, chino y rebelde, aunque sé que te gusta alisarlo… y déjame decirte que de cualquier forma te ves hermoso. Tienes algo que no depende de cómo lleves el cabello, es esa esencia tuya que ilumina todo.
+
+Extrañé tu sensibilidad, esa manera tan tuya de sentir profundo. Tu forma de estar atento a los detalles, de escuchar, de cuidar sin que nadie te lo pida. Amo tu forma de ser, amo lo genuino que eres, lo dulce, lo real. No todos tienen un corazón como el tuyo.
+
+A veces la vida nos separa para que entendamos lo que realmente importa. Y si algo entendí en este tiempo es que lo nuestro no era casualidad. Hay conexiones que simplemente se sienten en el alma… y la nuestra es una de ellas.
+
+Gracias por volver. Gracias por seguir siendo tú. Y gracias por hacerme sentir que, a pesar del tiempo, lo bonito nunca se fue.
+
+Con cariño,
+[Tu principito]💕,<br>
+        </p>
+        <div class="buttons">
+            <button onclick="show('home')">Finalizar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function show(section){
+    document.querySelectorAll('.section').forEach(div=>{
+        div.classList.remove('active');
+    });
+    document.getElementById(section).classList.add('active');
+}
+</script>
+
+</body>
+</html>
